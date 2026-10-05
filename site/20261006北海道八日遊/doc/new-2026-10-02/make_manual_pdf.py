@@ -50,7 +50,7 @@ DAYS = [
   "白色戀人公園：宮之澤站 (T01)",
   "發寒 AEON Mall：發寒南站 (T02)"],
   "早餐：飯店｜午餐：場外市場或 AEON Mall｜晚餐：札幌車站附近"),
- ("10/09 (五)｜DAY 4：取車自駕、定山溪、支笏湖、洞爺湖", "08:30 前往 WNR 取車，開始自駕", [
+ ("10/09 (五)｜DAY 4：取車自駕、定山溪、支笏湖、洞爺湖", "08:30 前往 WNR 取車（營業所 09:00 開門），開始自駕", [
   "定山溪散步：二見公園、二見吊橋、河童淵、赤岩の洞；停車：定山溪公共停車場 (¥500)",
   "定山湖大壩（豐平峽水庫）",
   "支笏湖：Patissier Labo 甜品店",
@@ -70,7 +70,7 @@ DAYS = [
  ("10/12 (一)｜DAY 7：小樽慢遊、返回札幌", "小樽市區慢遊；當晚返回札幌住宿", [
   "早餐自理",
   "三角市場、小樽堺町通商店街、小樽運河",
-  "返回札幌並還車"],
+  "傍晚返回札幌：先到指定加油站加滿油再還車（營業所 19:00 關門，末班接駁車 18:30）"],
   "早餐：自理｜午餐、晚餐：行程中彈性安排"),
  ("10/13 (二)｜DAY 8：新千歲機場、返程回家", "札幌 → JR 前往新千歲機場 → 搭乘 IT235 返回台北", [
   "07:00 飯店早餐；08:45 出發前往機場",
@@ -94,7 +94,7 @@ info = [
  ["家族成員", "共 6 人"],
  ["去程", "台灣虎航 IT236｜台北 06:20 → 新千歲 11:05"],
  ["回程", "台灣虎航 IT235｜新千歲 12:05 → 台北 15:20"],
- ["自駕", "10/09 08:30 前往 WNR 取車；路線：定山溪 → 支笏湖 → 洞爺湖 → 二世谷 → 積丹 → 余市 → 小樽"],
+ ["自駕", "WNR 札幌營業所（8 人座或同級車），10/09 取車、10/12 同營業所還車；09:00–19:00，電話 011-788-7732，MAPCODE 9553554。路線：定山溪 → 支笏湖 → 洞爺湖 → 二世谷 → 積丹 → 余市 → 小樽"],
 ]
 t = Table([[Paragraph(a, S("k", fontName="M", fontSize=9.5, leading=14, textColor=MUTE)), Paragraph(b, cell)] for a, b in info], colWidths=[24*mm, W-24*mm])
 t.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,0),(-1,-1),0.4,colors.HexColor("#d8c8b0")),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]))
@@ -104,21 +104,22 @@ t = Table(rows, colWidths=[24*mm, 60*mm, 22*mm, W-106*mm], repeatRows=1)
 t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),INK),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,SOFT]),("VALIGN",(0,0),(-1,-1),"MIDDLE"),("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#d8c8b0")),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]))
 st += [t, Paragraph("行前核心提醒", h2)]
 for x in ["10/07 17:30 蟹座，六人含長輩，請提早上網訂位。",
-          "Day 4 起進入自駕段，出發前確認 WNR 取車資料、駕照／日文譯本與導航設定。",
+          "Day 4 起進入自駕段：確認 WNR 取車資料、駕照／日文譯本；導航用地址或 MAPCODE 9553554，勿用電話搜尋。",
+          "10/12 還車前須到指定加油站加滿紅色 regular 並保留收據（エネオス 北8条店、北海道エネルギー 北8条通SS），否則多收 5L；營業所 19:00 關門，末班接駁車 18:30。",
           "10 月北海道早晚溫差大，洞爺湖、二世谷、積丹等戶外景點建議攜帶保暖與防風外套。",
           "全員不吃羊肉，訂餐廳前請確認菜單。",
           "10/11 Glow 不含餐，餐食需自行安排。"]:
     st.append(Paragraph(x, bul, bulletText="•"))
 import json as _json
 WX = _json.load(open("wx.json", encoding="utf-8"))
-st.append(Paragraph("每日天氣預報（參考）", h2))
+_wx_head = Paragraph("每日天氣預報（參考）", h2)
 wrows = [[Paragraph(x, cellh) for x in ("日期", "地點", "天氣", "氣溫", "降雨機率", "雨量")]] + \
         [[Paragraph(f"{w['day']} {w['date']}", cell), Paragraph(w["place"], cell), Paragraph(w["text"], cell),
           Paragraph(f"{w['min']}–{w['max']}°C", cell), Paragraph(f"{w['pop']}%", cell), Paragraph(f"{w['rain']} mm", cell)] for w in WX]
 t = Table(wrows, colWidths=[40*mm, 22*mm, 24*mm, 28*mm, 24*mm, W-138*mm], repeatRows=1)
 t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),INK),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,SOFT]),("VALIGN",(0,0),(-1,-1),"MIDDLE"),("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#d8c8b0")),("TOPPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),4)]))
-st += [t, Paragraph("資料：Open-Meteo｜查詢時間 2026/10/03 20:04（台灣時間）｜預報會變動，出發前請再確認。", S("wn", fontSize=8.5, leading=13, textColor=MUTE))]
-st.append(PageBreak())
+st += [KeepTogether([_wx_head, t, Paragraph("資料：Open-Meteo｜查詢時間 2026/10/03 20:04（台灣時間）｜預報會變動，出發前請再確認。", S("wn", fontSize=8.5, leading=13, textColor=MUTE))])]
+st.append(Spacer(1, 6*mm))
 # Daily
 st.append(Paragraph("每日詳細行程規劃", h2))
 for head, tr, items, meals in DAYS:

@@ -102,7 +102,7 @@ function Step3() {
 function Step4() {
   const notes = [
     { name: "全員不吃羊肉", detail: "訂任何餐廳前請確認菜單" },
-    { name: "Day 4 起自駕", detail: "出發前確認 WNR 取車資料、駕照 / 日文譯本與導航設定" },
+    { name: "Day 4 起自駕 · 10/12 還車", detail: "確認取車資料、駕照 / 日文譯本、導航（地址或 MAPCODE 9553554）；還車前到指定加油站加滿紅色 regular 並留收據" },
     { name: "10/11 Glow 別墅不含餐", detail: "不含餐，餐食需自行安排" },
   ];
   return (

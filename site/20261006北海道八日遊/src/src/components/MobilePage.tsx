@@ -58,7 +58,7 @@ const SEGMENTS = [
   { id: "day7",      step: 1, cardId: "mp-s-day7" },
   { id: "day7",      step: 2, cardId: "mp-c-d7-market" },
   { id: "day7",      step: 3, cardId: "mp-c-d7-canal" },
-  { id: "day7",      step: 4, cardId: "mp-c-d7-back" },
+  { id: "day7",      step: 4, cardId: "mp-c-d7-refuel" },
   { id: "day8",      step: 1, cardId: "mp-s-day8" },
   { id: "day8",      step: 2, cardId: "mp-c-d8-jr" },
   { id: "day8",      step: 3, cardId: "mp-c-d8-depart" },
@@ -628,11 +628,14 @@ export function MobilePage({ baseUrl }: Props) {
 
         <div id="mp-c-d4-car" className="mp-card">
           <div className="mp-card-title mp-card-title--row">
-            <span>🚗 08:30 WNR 取車 · 自駕開始</span>
-            <MapBtn q="WNR Rent a Car Sapporo" />
+            <span>🚗 08:30 前往 WNR 取車</span>
+            <MapBtn q="札幌市東区北10条東3丁目2-45 ワールドネットレンタカー" />
           </div>
-          <div className="mp-highlight">出發前先確認</div>
-          <div className="mp-muted">取車資料、駕照與日文譯本、導航設定</div>
+          <div className="mp-highlight">8 人座或同級車 · 10/09–10/12</div>
+          <div className="mp-muted">World Net Rent-A-Car 札幌營業所｜09:00–19:00｜電話 011-788-7732</div>
+          <div className="mp-muted">地址：札幌市東区北10条東3丁目2-45｜MAPCODE 9553554</div>
+          <div className="mp-note">導航請用地址或 MAPCODE，不要用電話搜尋（偶爾會出錯）</div>
+          <div className="mp-muted" style={{ marginTop: 6 }}>出發前確認：取車資料、駕照與日文譯本</div>
         </div>
 
         <div id="mp-c-d4-jozankei" className="mp-card">
@@ -850,12 +853,35 @@ export function MobilePage({ baseUrl }: Props) {
           </div>
           <div className="mp-hotel-name">札幌京急 EX 酒店</div>
           <div className="mp-hotel-en">Sapporo Keikyu EX Hotel</div>
-          <div className="mp-muted" style={{ marginTop: 4, marginBottom: 6 }}>傍晚回札幌，還車後入住</div>
+          <div className="mp-muted" style={{ marginTop: 4, marginBottom: 6 }}>傍晚回札幌，加油並還車後入住</div>
           <span className="mp-meal-badge mp-meal-badge--bf">🍳 附早餐</span>
           <div className="mp-list-item" style={{ marginTop: 10 }}>
             <div className="mp-list-name">午餐 / 晚餐：行程中彈性安排</div>
           </div>
           <div className="mp-note">⚠️ 全員不吃羊肉！選餐廳前確認菜單</div>
+        </div>
+
+        <div id="mp-c-d7-refuel" className="mp-card mp-card--warn">
+          <div className="mp-card-title">⛽ 還車前先加滿油</div>
+          <div className="mp-highlight">加紅色「レギュラー / regular」</div>
+          <div className="mp-muted">請在下列指定加油站二選一加滿，並保留收據，還車時交給營業所。</div>
+          {[
+            { name: "エネオス 北8条店", sub: "札幌市東区北8条東1丁目1｜每天 08:00–20:00｜011-711-9365", q: "ENEOS 北8条店 札幌市東区北8条東1丁目1" },
+            { name: "北海道エネルギー 北8条通SS", sub: "札幌市東区北7条東5丁目1-7｜每天 08:00–19:00｜第 3 個星期日公休｜011-741-4616", q: "北海道エネルギー 北8条通SS 札幌市東区北7条東5丁目1-7" },
+            { name: "WNR 札幌營業所（還車）", sub: "09:00–19:00｜MAPCODE 9553554｜011-788-7732", q: "札幌市東区北10条東3丁目2-45 ワールドネットレンタカー" },
+          ].map(i => (
+            <div className="mp-list-item" key={i.name}>
+              <div className="mp-list-name" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span>{i.name}</span>
+                <MapBtn q={i.q} />
+              </div>
+              <div className="mp-list-sub">{i.sub}</div>
+            </div>
+          ))}
+          <div className="mp-note">沒加滿或在非指定加油站加，會多收 5L 油量當手續費；末班接駁車 18:30 發車（往札幌站北口），請在前完成還車</div>
+          <a href={`${baseUrl}札幌還車前必須到指定地點加油.pdf`} download="札幌還車前必須到指定地點加油.pdf" className="mp-pdf-btn" style={{ marginTop: 10 }}>
+            下載加油說明 PDF
+          </a>
         </div>
       </section>
 
@@ -952,7 +978,7 @@ export function MobilePage({ baseUrl }: Props) {
           <div className="mp-card-title">⚠️ 注意事項</div>
           {[
             { name: "全員不吃羊肉", sub: "訂任何餐廳前確認菜單" },
-            { name: "Day 4 起自駕", sub: "出發前確認 WNR 取車資料、駕照 / 日文譯本、導航設定" },
+            { name: "Day 4 起自駕 · 10/12 還車", sub: "確認取車資料、駕照 / 日文譯本、導航（地址或 MAPCODE 9553554）；還車前到指定加油站加滿紅色 regular 並留收據" },
             { name: "10/11 Glow 別墅不含餐", sub: "不含餐，餐食需自行安排" },
           ].map(n => (
             <div className="mp-list-item" key={n.name}>

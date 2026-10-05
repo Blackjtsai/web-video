@@ -71,16 +71,17 @@ function Step2() {
 function Step3() {
   return (
     <div className="d7-wagyu">
-      <div className="d7-wagyu-label">Evening · Back to Sapporo</div>
-      <div className="d7-wagyu-title">返回札幌<br />住<span>京急 EX</span></div>
+      <div className="d7-wagyu-label">Evening · Refuel &amp; Return Car</div>
+      <div className="d7-wagyu-title">加滿油 · 還車<br />住<span>京急 EX</span></div>
       <div className="d7-wagyu-no-lamb">全員不吃羊肉！選餐廳前確認菜單</div>
       <div className="d7-wagyu-body">
-        傍晚回札幌，還車後入住札幌京急 EX 酒店（含早餐）。
-        午餐與晚餐都彈性安排。
+        還車前到指定加油站加滿紅色 regular，並保留收據；沒加滿或在別處加，多收 5L 油量。
+        營業所 09:00–19:00，末班接駁車 18:30（往札幌站北口）。之後入住札幌京急 EX 酒店（含早餐）。
       </div>
       <div className="d7-wagyu-places">
-        <div className="d7-wagyu-place">午餐 · 彈性安排</div>
-        <div className="d7-wagyu-place">晚餐 · 彈性安排</div>
+        <div className="d7-wagyu-place">ENEOS 北8条店</div>
+        <div className="d7-wagyu-place">北海道エネルギー 北8条通SS</div>
+        <a className="d7-wagyu-place" href={`${base}札幌還車前必須到指定地點加油.pdf`} download>加油說明 PDF</a>
       </div>
     </div>
   );

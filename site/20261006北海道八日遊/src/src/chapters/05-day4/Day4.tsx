@@ -40,7 +40,7 @@ function Step1() {
           <div className="d4-car-wheel" />
         </div>
       </div>
-      <div className="d4-car-info">08:30 前往 WNR 取車 · 確認取車資料、駕照與日文譯本、導航設定</div>
+      <div className="d4-car-info">08:30 前往 WNR 取車（09:00 開門）· 8 人座或同級車 · 導航用地址或 MAPCODE 9553554</div>
     </div>
   );
 }

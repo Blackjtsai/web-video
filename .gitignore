@@ -32,3 +32,6 @@ yarn-error.log*
 # Cache
 .cache/
 .parcel-cache/
+
+# 含個資的租車訂單等（不得公開）
+site/*/doc/private/

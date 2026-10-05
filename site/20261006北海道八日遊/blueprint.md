@@ -167,6 +167,10 @@ bottom: 200px; z-index 200  ← Scrubber overlay（長壓開啟）
 
 `src/data/weather.ts`（`WEATHER`、`WEATHER_QUERIED_AT`）為網頁版 must-know 第 4 步與手機版 `mp-c-mk-weather` 卡共用的快照；PDF 用 `doc/new-2026-10-02/wx.json`。資料來源 Open-Meteo，查詢時間 2026/10/03 20:04（台灣時間），畫面與 PDF 都有標註。預報會變動：出發前重抓（curl Open-Meteo，札幌／洞爺湖／二世谷／小樽各日）→ 更新兩份快照與查詢時間 → 重做 PDF → 口播第 4 段文字若有改要刪 `audio/must-know/4.mp3` 重合成。
 
+## 租車資訊
+
+WNR 札幌營業所，8 人座或同級車，10/09 取車、10/12 同營業所還車。網站只放整理後的資訊（營業所地址／MAPCODE 9553554／營業時間、指定加油站、18:30 末班接駁）與公開的「加油說明 PDF」（`public/札幌還車前必須到指定地點加油.pdf`）。**租車訂單 PDF 含訂車人姓名與電話，存 `doc/private/`，已寫入 .gitignore，不得公開。**
+
 ## 路線地圖
 
 `public/images/route-map.jpg`、`public/images-mobile/route-map.jpg`（來源 `doc/new-2026-10-02/行程地圖-直.png`）：網頁版開場第 3 步（路線預告）右側、手機版「8 天路線總覽」卡（點圖放大燈箱，coldopen 第 3 段口播捲到此卡）。`行程地圖-橫.png` 含舊行程文字，不使用。
