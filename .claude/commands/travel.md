@@ -640,6 +640,23 @@ PRESENTATION_TTS=edge-tts npm run synthesize-audio   # 增量合成
 ```
 語音：`zh-TW-HsiaoChenNeural`（台灣中文女聲）
 
+### ⚠️ edge-tts 403 → 產出 0B 的 mp3（2026-12-02 哈爾濱專案踩到）
+
+舊版 edge-tts 會被 Microsoft 端拒絕（`WSServerHandshakeError 403`），但 `synthesize-audio.sh` 仍會建立**空的 0B mp3**，
+下次執行又因「檔案已存在」而跳過，造成整批靜音。處理方式：
+```bash
+pip install -U edge-tts                                  # 先升級
+rtk proxy find public/audio -name "*.mp3" -size 0 -delete   # 清掉 0B 檔（rtk find 不支援 -delete）
+PRESENTATION_TTS=edge-tts npm run synthesize-audio
+rtk proxy find public/audio -name "*.mp3" -size 0 | wc -l   # 必須是 0
+```
+另外 scaffold 不會帶 `scripts/tts-providers/edge-tts.sh`，需從既有專案複製。
+
+### ⚠️ 型別檢查用 `npx tsc -b`，不要用 `tsc --noEmit`
+
+專案 tsconfig 是 solution 形式（references），`tsc --noEmit` 不會檢查任何檔案、永遠「通過」，
+曾因此漏掉缺少的 SplitEnding.tsx。
+
 ### ⚠️ 更新既有行程時，改過文字的音頻必須重合成
 
 合成腳本 `synthesize-audio.sh` **預設 skip 已存在的 mp3**（`--force` 才全部重來）。
