@@ -39,3 +39,4 @@
 .co-poster { height: 100%; width: auto; max-width: 46%; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
 .co-hero-text { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .co-stage > .co-hero--poster { position: absolute; inset: var(--stage-pad-y) var(--stage-pad-x); }
+.co-stage > .co-list.co-hero--poster { position: absolute; inset: var(--stage-pad-y) var(--stage-pad-x); }

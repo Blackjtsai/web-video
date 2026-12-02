@@ -49,13 +49,17 @@ export default function ColdOpen({ step }: Props) {
           <div className="co-note">{(S[1] as Route).note}</div>
         </div>
       )}
+      {step === 2 && <img className="co-bg" src={`${import.meta.env.BASE_URL}images/map.jpg`} alt="" aria-hidden />}
       {step === 2 && (
-        <div className="co-list">
-          <div className="co-tag">{S[2].tag}</div>
-          <div className="co-big-title">{(S[2] as ListS).title}</div>
-          <div className="co-rows">{(S[2] as ListS).items.map(([a, b], j) => (
-            <div key={j} className="co-row" style={{ animationDelay: `${j * 110}ms` }}><span className="co-row-a">{a}</span><span className="co-row-b">{b}</span></div>
-          ))}</div>
+        <div className="co-list co-hero--poster">
+          <img className="co-poster" src={`${import.meta.env.BASE_URL}images/map.jpg`} alt="旅遊地圖" />
+          <div className="co-hero-text">
+            <div className="co-tag">{S[2].tag}</div>
+            <div className="co-big-title">{(S[2] as ListS).title}</div>
+            <div className="co-rows">{(S[2] as ListS).items.map(([a, b], j) => (
+              <div key={j} className="co-row" style={{ animationDelay: `${j * 110}ms` }}><span className="co-row-a">{a}</span><span className="co-row-b">{b}</span></div>
+            ))}</div>
+          </div>
         </div>
       )}
       {step === 3 && (

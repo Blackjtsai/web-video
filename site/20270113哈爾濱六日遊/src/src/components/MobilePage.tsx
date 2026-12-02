@@ -8,6 +8,7 @@
 // 開發者　：Claude
 // ============================================================
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import "./MobilePage.css";
 import { CREDITS } from "../registry/credits";
 import type { MapRef, Step } from "../registry/trip";
@@ -30,6 +31,22 @@ function MapBtn({ q }: { q: string }) {
         <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
       </svg>
     </a>
+  );
+}
+
+/** 全螢幕圖片燈箱：portal 到 body（避免被卡片 transform 鎖住 fixed 定位）；可雙指縮放。 */
+function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return createPortal(
+    <div className="mp-lb" role="dialog" aria-label={alt}>
+      <div className="mp-lb-scroll"><img src={src} alt={alt} className="mp-lb-img" /></div>
+      <button className="mp-lb-close" onClick={onClose} aria-label="關閉">✕</button>
+    </div>,
+    document.body,
   );
 }
 
@@ -279,6 +296,7 @@ export function MobilePage({ baseUrl }: Props) {
     return () => root.removeEventListener("touchmove", prevent);
   }, []);
 
+  const [mapOpen, setMapOpen] = useState(false);
   const isLineBrowser = navigator.userAgent.indexOf("Line/") > -1;
   const co = CHAPS[0]!;
 
@@ -303,7 +321,19 @@ export function MobilePage({ baseUrl }: Props) {
       </div>
 
       <section id="mp-s-open" className="mp-day">
-        {co.steps.slice(1).map((st, i) => <StepCard key={i} id={`mp-c-co-${i + 2}`} st={st} baseUrl={baseUrl} />)}
+        {co.steps.slice(1).map((st, i) => (
+          <div key={i} style={{ display: "contents" }}>
+            {i === 1 && (
+              <div id="mp-c-map" className="mp-card">
+                <div className="mp-card-title">🗺️ 旅遊地圖（點圖放大）</div>
+                <button className="mp-map-thumb" onClick={() => setMapOpen(true)} aria-label="放大旅遊地圖">
+                  <img src={`${baseUrl}images-mobile/map.jpg`} alt="旅遊地圖" />
+                </button>
+              </div>
+            )}
+            <StepCard id={`mp-c-co-${i + 2}`} st={st} baseUrl={baseUrl} />
+          </div>
+        ))}
       </section>
 
       {/* ── Day 1–6 ── */}
@@ -363,6 +393,7 @@ export function MobilePage({ baseUrl }: Props) {
         <div className="mp-pdf-date">2027 / 01 / 13 ~ 2027 / 01 / 18</div>
       </div>
 
+      {mapOpen && <ImageLightbox src={`${baseUrl}images/map.jpg`} alt="旅遊地圖" onClose={() => setMapOpen(false)} />}
       <MobileAudioFab baseUrl={baseUrl} onLock={v => { scrollLockedRef.current = v; }} />
     </div>
   );

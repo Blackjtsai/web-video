@@ -35,6 +35,8 @@
 
 ## 圖片
 - 每日海報：doc/0113–0118.png → images/dayN.jpg、images-mobile/dayN.jpg
+- 首頁海報：doc/哈爾濱冰雪探索之旅.png → images/hero.jpg（網頁版開場 step 0 左圖、手機版 hero）
+- 旅遊地圖：doc/旅遊地圖.png（v2，修正莊園不在高鐵沿線；v1 留底為 旅遊地圖_v1.png）→ images/map.jpg。網頁版放開場 step 2（左圖右清單）、手機版開場區卡片＋燈箱（ImageLightbox，portal 到 body）
 - 實景照（Wikimedia Commons）：cover＝中央大街（CC BY-SA 4.0, SmallSonMarex）、iceworld＝冰雪節冰雕（CC0, Garosio33）；授權標示在 credits.ts，網頁版左下角與手機版頁尾顯示
 
 ## 待辦／注意

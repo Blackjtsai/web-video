@@ -630,3 +630,11 @@
 .mp-hero-img { width: 100%; height: auto; display: block; }
 .mp-hero-text--below { padding: 16px 20px 20px; gap: 10px; }
 .mp-scroll-hint { font-size: 12px; letter-spacing: .1em; color: var(--text-mute); opacity: .7; margin-top: 4px; }
+
+/* 旅遊地圖卡＋燈箱 */
+.mp-map-thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.mp-map-thumb img { width: 100%; height: auto; display: block; }
+.mp-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(3,8,18,0.96); }
+.mp-lb-scroll { position: absolute; inset: 0; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+.mp-lb-img { display: block; width: 100%; max-width: none; height: auto; }
+.mp-lb-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.6); color: #fff; font-size: 20px; z-index: 1001; }
