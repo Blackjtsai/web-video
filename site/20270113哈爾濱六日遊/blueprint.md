@@ -1,5 +1,7 @@
 # 系統藍圖 — 20270113哈爾濱六日遊
-> 最後更新：2026-12-02
+> 最後更新：2026-12-05（checkpoint）
+
+**一致性**：narrations 35 = audio-segments.json 35 = mp3 35（皆非空）= SEGMENTS 35（由 steps.length 自動算）。
 
 2 人・−20°C 冰城探險・2027/01/13–01/18・哈爾濱＋北京 6 天 5 夜。
 素材：`doc/` 規劃書 PDF＋每日圖 0113–0118.png（已與文字稿逐日比對，無衝突）。
@@ -44,6 +46,12 @@
 - 高鐵車次、包車、冰雪大世界門票尚未訂 → 簡報寫「建議車次」
 - 已發佈 GitHub Pages：https://blackjtsai.github.io/web-video/harbin/（slug `harbin`，deploy.yml＋首頁卡片已接）
 - 意見回饋 FAB 未加（尚無 Formspree 端點）
+
+## 特殊 hack
+- `ColdOpen.css`：step 0（首頁海報）、step 2（地圖）用 `.co-stage > .co-hero--poster / .co-list.co-hero--poster { position:absolute }`，需高特異性才蓋得過 `.co-stage > *:not(.co-bg){position:relative}`
+- `SplitLayout.tsx` 的 `poster` 模式：contain＋模糊底（每日海報不裁切）
+- 手機版地圖燈箱：`ImageLightbox` createPortal 到 body，已用 elementFromPoint 驗證蓋滿
+- 已移除 scaffold 的 `01-example`；章節不自帶背景圖，故未加 split.css 修正
 
 ## TTS
 edge-tts / zh-TW-HsiaoChenNeural，35／35 已合成。

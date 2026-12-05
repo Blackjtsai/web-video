@@ -652,6 +652,31 @@ rtk proxy find public/audio -name "*.mp3" -size 0 | wc -l   # 必須是 0
 ```
 另外 scaffold 不會帶 `scripts/tts-providers/edge-tts.sh`，需從既有專案複製。
 
+### 💡 步驟資料單一來源（哈爾濱專案做法，可沿用）
+
+網頁版與手機版各自維護同一份資訊，容易漏改。哈爾濱專案改成：每章 `chapters/NN-id/data.ts` 存步驟資料
+（hero／route／list／stat／cards 五種 kind），網頁版章節 tsx 與 `MobilePage.tsx` 都由它渲染；
+`SEGMENTS` 由各章 `steps.length` 自動算，不再手寫、不會與步數脫鉤。改行程只改 `data.ts`＋`narrations.ts`（索引對應）。
+
+### ⚠️ 公開發佈前：對外 PDF 與 repo 內容要去敏
+
+GitHub repo 是公開的，`doc/` 與 `public/` 全部會公開。規劃書若含訂單金額、退訂清單、個資：
+- 對外下載 PDF 只留不含敏感頁的版本（`pdfseparate -f 1 -l 2` + `pdfunite`），完整版放 `doc/` 並在專案 `.gitignore` 加 `doc/*.pdf`
+- 發佈前 `grep -rIl "人名/金額關鍵字"` 掃畫面、口播、文件，commit 前再掃一次 `git diff --cached`
+- 使用者本人／朋友的卡通頭像、姓名是否公開，發佈前先問
+
+### 💡 直式海報／地圖的版面
+
+- 網頁版：直式圖放左半，`object-fit: contain` 並墊同圖模糊背景（`SplitLayout` 的 `poster` 模式），不裁切
+- 開場章若要「左圖右文字」，用 `.co-stage > .x { position:absolute; inset: … }` 這種**高特異性**寫法；
+  先前的 `.co-stage > *:not(.co-bg){position:relative}` 會蓋掉單一 class 的 absolute，造成圖被切
+- 手機版：直式地圖做成卡片＋點擊燈箱（`createPortal` 到 body），並用 `elementFromPoint` 驗證蓋滿
+
+### ⚠️ Wikimedia 圖片要核對「實際拍到什麼」
+
+搜尋結果的檔名可能與內容不符（例：「Saint Sophia Cathedral」其實是冰雪節的冰雕復刻）。下載後一定看圖，
+標題與用途不符就改用途或換圖；授權標示（作者／CC 版本）寫進 `registry/credits.ts` 並顯示在畫面上。
+
 ### ⚠️ 型別檢查用 `npx tsc -b`，不要用 `tsc --noEmit`
 
 專案 tsconfig 是 solution 形式（references），`tsc --noEmit` 不會檢查任何檔案、永遠「通過」，
