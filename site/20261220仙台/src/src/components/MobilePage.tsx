@@ -20,9 +20,9 @@ function MapBtn({ q }: { q: string }) {
 }
 
 const LIVE_LINKS = [
-  { label: "藏王溫泉 雪況・天氣", sub: "Weathernews 積雪深度・逐時預報", href: "https://weathernews.jp/ski/spot/33501/" },
-  { label: "全日本雪況地圖", sub: "Weathernews 雨雪雷達・各雪場積雪", href: "https://weathernews.jp/ski/search_map.html" },
-  { label: "藏王索道協會 YouTube", sub: "官方頻道・纜車與雪場影片", href: "https://www.youtube.com/channel/UC1xeTccsAQdz7-fF0eAa5HA" },
+  { label: "藏王溫泉 雪況・天氣", short: "藏王雪況", icon: "❄️", sub: "Weathernews 積雪深度・逐時預報", href: "https://weathernews.jp/ski/spot/33501/" },
+  { label: "全日本雪況地圖", short: "全日本雪況", icon: "🗾", sub: "Weathernews 雨雪雷達・各雪場積雪", href: "https://weathernews.jp/ski/search_map.html" },
+  { label: "藏王索道協會 YouTube", short: "索道 YouTube", icon: "▶️", sub: "官方頻道・纜車與雪場影片", href: "https://www.youtube.com/channel/UC1xeTccsAQdz7-fF0eAa5HA" },
 ];
 
 function DocBtn({ href, download }: { href: string; download: string }) {
@@ -306,6 +306,19 @@ export function MobilePage({ baseUrl }: Props) {
             ))}
           </div>
           <div className="mp-hero-members-tag">FIVE MEN · ONE MISSION · PURE POWDER</div>
+
+          {/* 雪況・即時資訊快捷 */}
+          <div className="mp-hero-live">
+            <div className="mp-hero-live-tag">雪況・即時資訊</div>
+            <div className="mp-hero-live-row">
+              {LIVE_LINKS.map(l => (
+                <a key={l.href} className="mp-hero-live-btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                  <span className="mp-hero-live-icon">{l.icon}</span>
+                  <span>{l.short}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
