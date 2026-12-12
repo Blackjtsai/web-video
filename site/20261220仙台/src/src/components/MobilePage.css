@@ -614,3 +614,9 @@
   cursor: pointer;
   letter-spacing: 0.04em;
 }
+
+/* 雪況・即時資訊連結 */
+.mp-live-links { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.mp-live-link { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface-2); text-decoration: none; }
+.mp-live-name { font-size: 14px; font-weight: 700; color: var(--accent); }
+.mp-live-sub { font-size: 12px; color: var(--text-mute); }

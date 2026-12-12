@@ -65,3 +65,7 @@ Day2 新增第 3 步「租借裝備・上山下山路線攻略」，內容來自
 
 左側 split-left 圖片（day1~5.jpg）已放入 `src/public/images/`，
 原 outline 標記「缺少」為舊記錄，實際已補齊。
+
+## 雪況・即時資訊連結（2026-12-12）
+
+必知章第 4 步（滑雪場資訊）新增 3 個外連：藏王溫泉 Weathernews 專屬頁（spot/33501）、Weathernews 全日本雪況地圖（search_map.html，不帶座標）、藏王索道協會 YouTube 頻道。網頁版 `MustKnow.tsx`／手機版 `MobilePage.tsx`（mp-c-mk-ski 卡）／結尾頁 `SplitEnding.tsx`（「雪況・即時資訊」區塊）三處同步，口播稿未動、音頻不需重合成。注意：使用者原給的 search_map 網址帶 glat/glon 指向苗場附近而非藏王，已改為不帶座標。

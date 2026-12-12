@@ -52,6 +52,12 @@
 .mk-sv1-table tr:last-child td { border-bottom: none; }
 .mk-ski-tip { font-size: clamp(14px,1.4vw,18px); color: var(--text-mute); padding: 10px 16px; border-left: 3px solid rgba(255,180,50,0.4); line-height: 1.6; }
 
+.mk-live-links { display: flex; gap: 12px; margin-top: 14px; }
+.mk-live-link { flex: 1; display: flex; flex-direction: column; gap: 4px; background: var(--surface-2); border: 1px solid var(--rule); padding: 12px 16px; text-decoration: none; transition: border-color 150ms, background 150ms; }
+.mk-live-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mk-live-name { font-size: clamp(15px,1.6vw,20px); font-weight: 700; color: var(--accent); }
+.mk-live-sub { font-size: clamp(12px,1.2vw,15px); color: var(--text-mute); }
+
 /* Step 4: 美食清單 */
 .mk-food { animation: mk-in 450ms ease-out both; }
 .mk-food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }

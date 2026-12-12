@@ -19,6 +19,12 @@ function MapBtn({ q }: { q: string }) {
   );
 }
 
+const LIVE_LINKS = [
+  { label: "藏王溫泉 雪況・天氣", sub: "Weathernews 積雪深度・逐時預報", href: "https://weathernews.jp/ski/spot/33501/" },
+  { label: "全日本雪況地圖", sub: "Weathernews 雨雪雷達・各雪場積雪", href: "https://weathernews.jp/ski/search_map.html" },
+  { label: "藏王索道協會 YouTube", sub: "官方頻道・纜車與雪場影片", href: "https://www.youtube.com/channel/UC1xeTccsAQdz7-fF0eAa5HA" },
+];
+
 function DocBtn({ href, download }: { href: string; download: string }) {
   return (
     <a
@@ -766,6 +772,14 @@ export function MobilePage({ baseUrl }: Props) {
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
             <TrailMap src="images/spots/zao-trail-map.jpg" label="藏王雪場滑道地圖" />
             <TrailMap src="images/spots/spring-valley-trail-map.png" label="Spring Valley 滑道地圖" />
+          </div>
+          <div className="mp-live-links">
+            {LIVE_LINKS.map(l => (
+              <a key={l.href} className="mp-live-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                <span className="mp-live-name">{l.label} ↗</span>
+                <span className="mp-live-sub">{l.sub}</span>
+              </a>
+            ))}
           </div>
         </div>
 

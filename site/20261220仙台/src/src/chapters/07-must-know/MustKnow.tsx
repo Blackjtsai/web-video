@@ -26,6 +26,12 @@ const SKI_INFO = [
   { resort: "Spring Valley", lift: "夜滑 17:00-22:00", gear: "現場租借", note: "人工造雪 + 公園區，極速感" },
 ];
 
+const LIVE_LINKS = [
+  { label: "藏王溫泉 雪況・天氣", sub: "Weathernews 積雪深度・逐時預報", href: "https://weathernews.jp/ski/spot/33501/" },
+  { label: "全日本雪況地圖", sub: "Weathernews 雨雪雷達・各雪場積雪", href: "https://weathernews.jp/ski/search_map.html" },
+  { label: "藏王索道協會 YouTube", sub: "官方頻道・纜車與雪場影片", href: "https://www.youtube.com/channel/UC1xeTccsAQdz7-fF0eAa5HA" },
+];
+
 const FOOD_LIST = [
   { name: "藏王溫泉街晚餐", shop: "溫泉街小食堂", note: "步行可達，在地家常料理", delay: "0ms" },
   { name: "成吉思汗烤羊肉", shop: "ろばた（溫泉街）", note: "東北名物，搭配生啤酒", delay: "100ms" },
@@ -143,6 +149,14 @@ export default function MustKnow({ step }: Props) {
           </table>
           <div className="mk-ski-tip">
             ⚠ 夜滑要帶面罩，風很大；強酸性溫泉記得取下銀飾
+          </div>
+          <div className="mk-live-links">
+            {LIVE_LINKS.map(l => (
+              <a key={l.href} className="mk-live-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                <span className="mk-live-name">{l.label} ↗</span>
+                <span className="mk-live-sub">{l.sub}</span>
+              </a>
+            ))}
           </div>
         </div>
       )}

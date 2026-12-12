@@ -24,6 +24,12 @@ const MAPS = [
   { label: "仙台港三井 Outlet",   q: "三井アウトレットパーク仙台港" },
 ];
 
+const LIVE_LINKS = [
+  { label: "藏王溫泉 雪況・天氣", sub: "Weathernews 積雪深度・逐時預報", href: "https://weathernews.jp/ski/spot/33501/" },
+  { label: "全日本雪況地圖", sub: "Weathernews 雨雪雷達・各雪場積雪", href: "https://weathernews.jp/ski/search_map.html" },
+  { label: "藏王索道協會 YouTube", sub: "官方頻道・纜車與雪場影片", href: "https://www.youtube.com/channel/UC1xeTccsAQdz7-fF0eAa5HA" },
+];
+
 export function SplitEnding({ baseUrl }: Props) {
   return (
     <div className="se-root">
@@ -59,6 +65,16 @@ export function SplitEnding({ baseUrl }: Props) {
             <div className="se-hotel-card">
               <div className="se-hotel-name">仙台國分町大露台酒店 Grand Terrace Sendai</div>
               <div className="se-hotel-phone">Day 4 · 仙台市青葉区国分町</div>
+            </div>
+          </div>
+          <div className="se-block">
+            <div className="se-block-label">雪況・即時資訊</div>
+            <div className="se-maps">
+              {LIVE_LINKS.map(l => (
+                <a key={l.href} className="se-map-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label} ↗
+                </a>
+              ))}
             </div>
           </div>
           <div className="se-block">
