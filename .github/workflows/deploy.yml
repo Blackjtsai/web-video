@@ -64,9 +64,15 @@ jobs:
           npm install
           VITE_BASE=/web-video/harbin/ npm run build
 
+      - name: Build 裏磐梯備案
+        run: |
+          cd "site/20261220裏磐梯備案/src"
+          npm install
+          VITE_BASE=/web-video/urabandai-planb/ npm run build
+
       - name: Assemble dist
         run: |
-          mkdir -p dist/penghu dist/sendai dist/hokkaido dist/xinjiang dist/shiga-kogen dist/madarao dist/harbin
+          mkdir -p dist/penghu dist/sendai dist/hokkaido dist/xinjiang dist/shiga-kogen dist/madarao dist/harbin dist/urabandai-planb
           cp -r "site/20260528澎湖四日遊/src/dist/." dist/penghu/
           cp -r "site/20261220仙台/src/dist/." dist/sendai/
           cp -r "site/20261006北海道八日遊/src/dist/." dist/hokkaido/
@@ -74,6 +80,7 @@ jobs:
           cp -r "site/20270228志賀高原滑雪/src/dist/." dist/shiga-kogen/
           cp -r "site/20270228斑尾高原滑雪/src/dist/." dist/madarao/
           cp -r "site/20270113哈爾濱六日遊/src/dist/." dist/harbin/
+          cp -r "site/20261220裏磐梯備案/src/dist/." dist/urabandai-planb/
           cp index.html dist/index.html
 
       - uses: actions/configure-pages@v4
