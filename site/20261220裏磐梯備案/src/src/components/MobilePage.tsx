@@ -46,7 +46,7 @@ const CHAPS: Chap[] = [
   { id: "day1", key: "d1", label: "Day 1", anchor: "mp-s-day1", dayNo: 1, date: "12/20（日）", img: "day1", imgAlt: "仙台機場", ...D1 },
   { id: "day2", key: "d2", label: "Day 2", anchor: "mp-s-day2", dayNo: 2, date: "12/21（一）", img: "day2", imgAlt: "Grandeco 雪場", ...D2 },
   { id: "day3", key: "d3", label: "Day 3", anchor: "mp-s-day3", dayNo: 3, date: "12/22（二）", img: "day3", imgAlt: "裏磐梯雪場", ...D3 },
-  { id: "day4", key: "d4", label: "Day 4", anchor: "mp-s-day4", dayNo: 4, date: "12/23（三）", img: "day4", imgAlt: "藏王樹冰", ...D4 },
+  { id: "day4", key: "d4", label: "Day 4", anchor: "mp-s-day4", dayNo: 4, date: "12/23（三）", img: "day4", imgAlt: "裏磐梯滑雪場", ...D4 },
   { id: "day5", key: "d5", label: "Day 5", anchor: "mp-s-day5", dayNo: 5, date: "12/24（四）", img: "day5", imgAlt: "三井 Outlet Park 仙台港", ...D5 },
   { id: "must-know", key: "mk", label: "出發前", anchor: "mp-s-know", ...MK },
 ];
@@ -333,7 +333,7 @@ export function MobilePage({ baseUrl }: Props) {
           </div>
           {c.steps.map((st, i) => (
             <StepCard key={i} id={`mp-c-${c.key}-${i + 1}`} st={st} baseUrl={baseUrl}
-              extraImg={c.id === "day4" && i === 4 ? "kokubun" : c.id === "day3" && i === 1 ? "grandeco" : c.id === "day3" && i === 2 ? "nekoma" : undefined} />
+              extraImg={c.id === "day4" && i === 3 ? "kori" : c.id === "day5" && i === 2 ? "gyutan" : c.id === "day3" && i === 1 ? "grandeco" : c.id === "day3" && i === 2 ? "nekoma" : undefined} />
           ))}
           {c.meta.hotel && (
             <div id={`mp-c-${c.key}-hotel`} className="mp-card">

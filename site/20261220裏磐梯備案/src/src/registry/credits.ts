@@ -14,7 +14,8 @@ export const CREDITS: Record<string, string> = {
   "day3.jpg": "© Najirane-n · CC BY-SA 4.0 · Wikimedia Commons（裏磐梯滑雪場）",
   "grandeco.jpg": "© 苗場山 · CC BY-SA 4.0 · Wikimedia Commons（Grandeco）",
   "nekoma.jpg": "© Najirane-n · CC BY-SA 4.0 · Wikimedia Commons（裏磐梯猫魔スキー場）",
-  "day4.jpg": "© ZAO Ropeway · CC BY 4.0 · Wikimedia Commons（藏王樹冰）",
+  "day4.jpg": "© Najirane-n · CC BY-SA 4.0 · Wikimedia Commons（裏磐梯滑雪場）",
   "day5.jpg": "© 広瀬川 · Public domain · Wikimedia Commons（三井 Outlet Park 仙台港）",
-  "kokubun.jpg": "© Sendai Blog · CC BY 2.0 · Wikimedia Commons（國分町）",
+  "kori.jpg": "© Mister0124 · CC BY-SA 4.0 · Wikimedia Commons（郡山駅東口）",
+  "gyutan.jpg": "© Sakurai Midori · CC BY-SA 3.0 · Wikimedia Commons（仙台牛舌）",
 };

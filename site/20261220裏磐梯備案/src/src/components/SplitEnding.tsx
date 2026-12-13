@@ -27,12 +27,12 @@ export const MAPS: [string, string][] = [
   ["VALUE THE HOTEL 名取", "VALUE THE HOTEL Sendai Natori"],
   ["2nd House", "2nd House Kitashiobara Hibara Kenga-mine 1093-275"],
   ["しゃくなげ平別荘（備選）", "Shakunagedaira Rental Villa Inawashiro"],
-  ["國分町大露台酒店", "Hotel Grand Terrace Sendai Kokubuncho"],
+  ["郡山康福特酒店", "Comfort Hotel Koriyama"],
+  ["郡山站", "Koriyama Station"],
   ["Grandeco Snow Resort", "Grandeco Snow Resort Urabandai"],
   ["星野貓魔北區", "Hoshino Resorts Nekoma Mountain Ski Resort"],
   ["五色沼", "Goshikinuma Urabandai"],
   ["York Benimaru 豬苗代", "York Benimaru Inawashiro"],
-  ["山形藏王溫泉滑雪場", "Zao Onsen Ski Resort"],
   ["三井 Outlet Park 仙台港", "Mitsui Outlet Park Sendai Port"],
   ["仙台機場", "Sendai Airport"],
 ];
@@ -85,8 +85,8 @@ export function SplitEnding({ baseUrl }: Props) {
               <div className="se-hotel-phone">方案 B · 包棟小木屋 · 不可免費取消</div>
             </div>
             <div className="se-hotel-card">
-              <div className="se-hotel-name">仙台國分町大露台酒店</div>
-              <div className="se-hotel-phone">12/23 · 仙台市青葉區國分町 2-2-2</div>
+              <div className="se-hotel-name">郡山康福特酒店 Comfort Hotel Koriyama</div>
+              <div className="se-hotel-phone">12/23 · 郡山市方八町 2-2-22 · 站前東口步行約 3 分 · +81 24-941-2911</div>
             </div>
           </div>
           <div className="se-block">

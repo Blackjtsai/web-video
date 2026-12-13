@@ -34,8 +34,8 @@ const SPLIT_IMAGES: Record<string, string[]> = {
   day1: [img("day1")],
   day2: [img("day2")],
   day3: [img("grandeco"), img("grandeco"), img("nekoma"), img("nekoma"), img("day3"), img("day3")],
-  day4: [img("day4"), img("day4"), img("day4"), img("day4"), img("kokubun")],
-  day5: [img("day5")],
+  day4: [img("day4"), img("day4"), img("day4"), img("kori"), img("kori")],
+  day5: [img("kori"), img("kori"), img("gyutan"), img("day5"), img("day5")],
 };
 
 const params = new URLSearchParams(window.location.search);
