@@ -37,6 +37,13 @@ export const MAPS: [string, string][] = [
   ["仙台機場", "Sendai Airport"],
 ];
 
+/** 雪況・即時資訊快捷（Grandeco 山頂即時影像、雪道開放公告、貓魔雪道・纜車）。 */
+export const LIVE_LINKS = [
+  { label: "Grandeco 山頂即時影像", short: "山頂 Live", icon: "📷", href: "https://camera.en-hotel.com/img/cam4.jpg" },
+  { label: "Grandeco 雪道開放情報", short: "Grandeco 雪況", icon: "❄️", href: "https://grandecoresort.co.jp/snow/" },
+  { label: "貓魔 雪道・纜車開放", short: "貓魔雪況", icon: "🎿", href: "https://en.nekoma.co.jp/liftguide/" },
+];
+
 /** 對外版行程 PDF（已去除訂單編號、金額、取消規範與個人電話）。 */
 export const PDF_FILE = "仙台裏磐梯滑雪備案行程_對外版.pdf";
 
@@ -87,6 +94,16 @@ export function SplitEnding({ baseUrl }: Props) {
             <div className="se-hotel-card">
               <div className="se-hotel-name">郡山康福特酒店 Comfort Hotel Koriyama</div>
               <div className="se-hotel-phone">12/23 · 郡山市方八町 2-2-22 · 站前東口步行約 3 分 · +81 24-941-2911</div>
+            </div>
+          </div>
+          <div className="se-block">
+            <div className="se-block-label">雪況・即時資訊</div>
+            <div className="se-maps">
+              {LIVE_LINKS.map(l => (
+                <a key={l.href} className="se-map-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.icon} {l.label} ↗
+                </a>
+              ))}
             </div>
           </div>
           <div className="se-block">

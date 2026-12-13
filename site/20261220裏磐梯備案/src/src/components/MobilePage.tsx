@@ -19,7 +19,7 @@ import * as D3 from "../chapters/05-day3/data";
 import * as D4 from "../chapters/06-day4/data";
 import * as D5 from "../chapters/07-day5/data";
 import * as MK from "../chapters/08-must-know/data";
-import { MAPS, PDF_FILE, RESORT_LINKS } from "./SplitEnding";
+import { LIVE_LINKS, MAPS, PDF_FILE, RESORT_LINKS } from "./SplitEnding";
 import { TrailChart } from "./TrailChart";
 
 /** 地圖按鈕：英文搜尋字串開 Google Maps。 */
@@ -303,6 +303,17 @@ export function MobilePage({ baseUrl }: Props) {
           <div className="mp-hero-badges">
             <span className="mp-badge">5 天 4 夜</span>
             <span className="mp-badge">仙台 · 裏磐梯</span>
+          </div>
+          <div className="mp-hero-live">
+            <div className="mp-hero-live-tag">雪況・即時資訊</div>
+            <div className="mp-hero-live-row">
+              {LIVE_LINKS.map(l => (
+                <a key={l.href} className="mp-hero-live-btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                  <span className="mp-hero-live-icon">{l.icon}</span>
+                  <span>{l.short}</span>
+                </a>
+              ))}
+            </div>
           </div>
           <div className="mp-scroll-hint">▼ 滑動查看行程</div>
         </div>
