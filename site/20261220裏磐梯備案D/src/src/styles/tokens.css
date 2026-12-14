@@ -1,0 +1,62 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * Theme · urabandai-final（Plan D 海軍藍＋橘）
+ *   雪夜海軍藍為底、橘色為主、淡黃點綴提醒（對應行程海報配色）。
+ *   Archivo Black 顯示英文字、Noto Sans SC 搭配，工整俐落高速感。
+ * ───────────────────────────────────────────────────────────────────── */
+:root {
+  --hot:          #ffd166;             /* 琥珀（提醒點綴） */
+  --hot-soft:     rgba(255, 180, 84, 0.14);
+  /* ─── palette · 雪夜海軍藍 ─── */
+  --shell:        #060f1f;              /* 極夜森林 */
+  --surface:      #0b1b33;             /* 深夜藍（雪影） */
+  --surface-2:    #13294a;             /* 稍淺深藍 */
+  --surface-3:    #1b3a66;             /* 中等深藍 */
+  --text:         #eef5ff;             /* 雪白 */
+  --text-2:       #c3d6f0;             /* 冰藍白 */
+  --text-mute:    #8fb0d8;             /* 淡冰藍 */
+  --text-faint:   #5f80a8;             /* 遠山藍灰 */
+  --rule:         rgba(255, 138, 61, 0.18);
+  --accent:       #ff8a3d;             /* 湖水藍綠 */
+  --accent-soft:  rgba(255, 138, 61, 0.12);
+  --lv-b:         #6ee7a0;             /* 雪道程度：初級 */
+  --lv-m:         #6fb7ff;             /* 雪道程度：中級 */
+  --lv-a:         #ff8a65;             /* 雪道程度：上級 */
+  --accent-glow:  rgba(255, 138, 61, 0.45);
+
+  /* ─── fonts ─── */
+  --font-display-cn: "Noto Sans SC", "Noto Serif SC", sans-serif;
+  --font-display-en: "Archivo Black", "Inter", sans-serif;
+  --font-body:       "Manrope", "Inter", "Noto Sans SC", sans-serif;
+  --font-mono:       "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-features:   "tnum", "ss01";
+
+  /* ─── motion: sharp & fast ─── */
+  --dur-base:       380ms;
+  --dur-slow:       650ms;
+  --dur-cinematic:  1100ms;
+
+  /* ─── design identity: crisp editorial ─── */
+  --r-card:        0px;
+  --r-stage:       0;
+  --rule-w:        1px;
+  --rule-style:    solid;
+  --hero-num-font:    var(--font-display-en);
+  --hero-num-style:   normal;
+  --hero-num-weight:  900;
+  --hero-num-track:   -0.02em;
+  --stage-pad-x:   100px;
+  --stage-pad-y:   76px;
+  --card-shadow:
+    0 1px 0 rgba(255, 138, 61, 0.12),
+    0 2px 16px rgba(0, 0, 0, 0.4);
+  --shadow-stage:
+    0 60px 160px rgba(0, 14, 10, 0.60),
+    0 0 0 1px rgba(255, 138, 61, 0.06);
+
+  /* ─── decoration: subtle ice crystal noise ─── */
+  --surface-pattern:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0.30 0 0 0 0 0.55 0 0 0 0 0.75 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --surface-pattern-size: 200px 200px;
+  --surface-pattern-blend: screen;
+  --surface-pattern-opacity: 0.4;
+}

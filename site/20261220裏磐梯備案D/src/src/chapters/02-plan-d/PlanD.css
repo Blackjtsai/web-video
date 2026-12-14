@@ -1,0 +1,35 @@
+/* pd — chapter prefix .pd- （由 gen.py 產生（備案專案），勿跨章污染）*/
+.pd-stage { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--stage-pad-y) var(--stage-pad-x); overflow: hidden; font-family: var(--font-body); }
+.pd-header { flex-shrink: 0; margin-bottom: 28px; }
+.pd-day-tag { font-size: 13px; font-weight: 700; letter-spacing: 0.26em; color: var(--accent); text-transform: uppercase; }
+.pd-day-title { font-family: var(--font-display-cn); font-size: clamp(30px,3.4vw,46px); font-weight: 900; color: var(--text); line-height: 1.15; margin-top: 4px; }
+.pd-hero, .pd-route, .pd-list, .pd-stat, .pd-cards { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; animation: pd-in 450ms ease-out both; }
+.pd-tag { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--text-mute); text-transform: uppercase; }
+.pd-hero-title { font-family: var(--font-display-cn); font-size: clamp(40px,5vw,72px); font-weight: 900; color: var(--text); line-height: 1.12; }
+.pd-sub { font-size: clamp(17px,1.7vw,24px); color: var(--text-2); line-height: 1.6; }
+.pd-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.pd-chip { background: var(--surface-3); border: 1px solid var(--rule); color: var(--text-2); font-size: clamp(14px,1.3vw,18px); padding: 6px 16px; }
+.pd-big-title { font-family: var(--font-display-cn); font-size: clamp(32px,3.8vw,56px); font-weight: 900; color: var(--text); line-height: 1.15; }
+.pd-bignum { font-family: var(--font-display-en); font-size: clamp(64px,9vw,128px); font-weight: 900; color: var(--accent); letter-spacing: -0.03em; line-height: 1; text-shadow: 0 0 40px var(--accent-glow); }
+.pd-strip { display: flex; align-items: center; gap: 0; }
+.pd-node { display: flex; flex-direction: column; gap: 6px; }
+.pd-node--r { text-align: right; align-items: flex-end; }
+.pd-city { font-family: var(--font-display-cn); font-size: clamp(22px,2.4vw,34px); font-weight: 800; color: var(--text); }
+.pd-time { font-family: var(--font-display-en); font-size: clamp(20px,2.2vw,30px); color: var(--accent); }
+.pd-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 20px; min-width: 0; }
+.pd-line { width: 100%; height: 1px; background: linear-gradient(to right, rgba(255,138,61,0.3), var(--accent), rgba(255,138,61,0.3)); }
+.pd-km { font-size: clamp(12px,1.1vw,15px); color: var(--text-mute); text-align: center; }
+.pd-note { font-size: clamp(16px,1.5vw,20px); color: var(--text-mute); padding-left: 14px; border-left: 2px solid var(--rule); line-height: 1.6; }
+.pd-rows { display: flex; flex-direction: column; gap: 10px; }
+.pd-row { display: flex; gap: 18px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); animation: pd-in 380ms ease-out both; }
+.pd-row-a { font-family: var(--font-display-en); font-size: clamp(16px,1.6vw,22px); font-weight: 700; color: var(--accent); min-width: 5.2em; flex-shrink: 0; }
+.pd-row-b { font-size: clamp(16px,1.6vw,22px); color: var(--text-2); line-height: 1.5; }
+.pd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.pd-card { background: var(--surface-2); border: 1px solid var(--rule); padding: 18px; display: flex; flex-direction: column; gap: 6px; animation: pd-in 420ms ease-out both; }
+.pd-card-ic { font-size: clamp(30px,3.2vw,44px); }
+.pd-card-t { font-size: clamp(17px,1.7vw,22px); font-weight: 800; color: var(--text); line-height: 1.3; }
+.pd-card-d { font-size: clamp(13px,1.2vw,16px); color: var(--text-mute); line-height: 1.5; }
+@keyframes pd-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+.pd-trail { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; animation: pd-in 450ms ease-out both; }
+.pd-trail-title { font-family: var(--font-display-cn); font-size: clamp(26px,3vw,42px); font-weight: 900; color: var(--text); line-height: 1.15; }
