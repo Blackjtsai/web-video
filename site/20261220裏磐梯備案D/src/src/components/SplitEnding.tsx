@@ -38,9 +38,9 @@ export const MAPS: [string, string][] = [
   ["仙台機場", "Sendai Airport"],
 ];
 
-/** 雪況・即時資訊快捷（Grandeco 山頂即時影像、雪道開放公告、貓魔雪道・纜車）。 */
+/** 雪況・即時資訊快捷（全日本雪況地圖、Grandeco 雪道開放公告、貓魔雪道・纜車）。 */
 export const LIVE_LINKS = [
-  { label: "Grandeco 山頂即時影像", short: "山頂 Live", icon: "📷", href: "https://camera.en-hotel.com/img/cam4.jpg" },
+  { label: "全日本雪況地圖", short: "全日本雪況", icon: "🗾", href: "https://weathernews.jp/ski/search_map.html" },
   { label: "Grandeco 雪道開放情報", short: "Grandeco 雪況", icon: "❄️", href: "https://grandecoresort.co.jp/snow/" },
   { label: "貓魔 雪道・纜車開放", short: "貓魔雪況", icon: "🎿", href: "https://en.nekoma.co.jp/liftguide/" },
 ];

@@ -55,11 +55,17 @@ const CHAPS: Chap[] = [
 
 /** 口播段落（唯一真相源＝各章 steps 長度）；每章第一步指向章節錨點。 */
 const SEGMENTS = CHAPS.flatMap(c =>
-  c.steps.map((_, i) => ({ id: c.id, step: i + 1, cardId: i === 0 ? c.anchor : `mp-c-${c.key}-${i + 1}` })));
+  c.steps.map((_, i) => ({ id: c.id, label: c.label, step: i + 1, cardId: i === 0 ? c.anchor : `mp-c-${c.key}-${i + 1}` })))
+  // 手機版不顯示「路線一覽／航班租車」與 Plan D 決議章（網頁版仍保留），對應口播一併略過
+  .filter(s => !(s.id === "coldopen" && s.step >= 2) && s.id !== "plan-d");
 
 const CHAPTER_GROUPS = (() => {
-  let start = 0;
-  return CHAPS.map(c => { const g = { label: c.label, start, end: start + c.steps.length - 1 }; start += c.steps.length; return g; });
+  const gs: { label: string; start: number; end: number }[] = [];
+  SEGMENTS.forEach((s, i) => {
+    const last = gs[gs.length - 1];
+    if (last && last.label === s.label) last.end = i; else gs.push({ label: s.label, start: i, end: i });
+  });
+  return gs;
 })();
 
 function scrollToCard(idx: number) {
@@ -288,7 +294,6 @@ export function MobilePage({ baseUrl }: Props) {
   }, []);
 
   const isLineBrowser = navigator.userAgent.indexOf("Line/") > -1;
-  const co = CHAPS[0]!;
 
   return (
     <div className="mp-root">
@@ -320,21 +325,6 @@ export function MobilePage({ baseUrl }: Props) {
           <div className="mp-scroll-hint">▼ 滑動查看行程</div>
         </div>
       </div>
-
-      <section id="mp-s-open" className="mp-day">
-        {co.steps.slice(1).map((st, i) => (
-          <div key={i} style={{ display: "contents" }}>
-            
-            <StepCard id={`mp-c-co-${i + 2}`} st={st} baseUrl={baseUrl} />
-          </div>
-        ))}
-      </section>
-
-      {/* ── 備案決策 ── */}
-      <section id="mp-s-planb" className="mp-day">
-        <div className="mp-day-header"><span className="mp-day-tag">PLAN D</span><span className="mp-day-date">{CHAPS[1]!.meta.dtitle}</span></div>
-        {CHAPS[1]!.steps.map((st, i) => <StepCard key={i} id={`mp-c-pd-${i + 1}`} st={st} baseUrl={baseUrl} />)}
-      </section>
 
       {/* ── 每日路線圖 ── */}
       <section id="mp-s-map" className="mp-day">
