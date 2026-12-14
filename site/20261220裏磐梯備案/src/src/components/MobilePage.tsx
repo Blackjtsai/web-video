@@ -21,6 +21,8 @@ import * as D5 from "../chapters/07-day5/data";
 import * as MK from "../chapters/08-must-know/data";
 import { LIVE_LINKS, MAPS, PDF_FILE, RESORT_LINKS } from "./SplitEnding";
 import { TrailChart } from "./TrailChart";
+import { RouteMap } from "./RouteMap";
+import { ROUTE_DAYS } from "../registry/routeDays";
 
 /** 地圖按鈕：英文搜尋字串開 Google Maps。 */
 function MapBtn({ q }: { q: string }) {
@@ -332,6 +334,12 @@ export function MobilePage({ baseUrl }: Props) {
       <section id="mp-s-planb" className="mp-day">
         <div className="mp-day-header"><span className="mp-day-tag">PLAN B</span><span className="mp-day-date">{CHAPS[1]!.meta.dtitle}</span></div>
         {CHAPS[1]!.steps.map((st, i) => <StepCard key={i} id={`mp-c-pb-${i + 1}`} st={st} baseUrl={baseUrl} />)}
+      </section>
+
+      {/* ── 每日路線圖 ── */}
+      <section id="mp-s-map" className="mp-day">
+        <div className="mp-day-header"><span className="mp-day-tag">MAP</span><span className="mp-day-date">每日路線圖・點按鈕開 Google Maps</span></div>
+        <div className="mp-card" style={{ width: "100%", margin: 0 }}><RouteMap days={ROUTE_DAYS} /></div>
       </section>
 
       {/* ── Day 1–5 ── */}

@@ -8,6 +8,8 @@
 // 開發者　：Claude
 // ============================================================
 import "./SplitEnding.css";
+import { RouteMap } from "./RouteMap";
+import { ROUTE_DAYS } from "../registry/routeDays";
 
 interface Props { baseUrl: string; }
 
@@ -95,6 +97,10 @@ export function SplitEnding({ baseUrl }: Props) {
               <div className="se-hotel-name">郡山康福特酒店 Comfort Hotel Koriyama</div>
               <div className="se-hotel-phone">12/23 · 郡山市方八町 2-2-22 · 站前東口步行約 3 分 · +81 24-941-2911</div>
             </div>
+          </div>
+          <div className="se-block">
+            <div className="se-block-label">每日路線圖</div>
+            <RouteMap days={ROUTE_DAYS} />
           </div>
           <div className="se-block">
             <div className="se-block-label">雪況・即時資訊</div>

@@ -1,0 +1,14 @@
+/* 每日路線示意圖（prefix rm-） */
+.rm { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.rm-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rm-tab { border: 1px solid var(--rule); background: transparent; color: var(--text-mute); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.rm-tab.is-on { background: var(--accent); border-color: var(--accent); color: var(--shell); }
+.rm-sub { color: var(--text-2); font-size: 13px; }
+.rm-svg { width: 100%; height: auto; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 10px; }
+.rm-road { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.rm-node { fill: var(--hot); stroke: var(--shell); stroke-width: 2; }
+.rm-num { fill: var(--shell); font-size: 11px; font-weight: 800; }
+.rm-label { fill: var(--text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; }
+.rm-stops { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-mute); font-size: 12px; }
+.rm-go { display: block; text-align: center; padding: 11px 12px; border-radius: 10px; background: var(--accent); color: var(--shell); font-weight: 800; font-size: 14px; text-decoration: none; }
+.rm-note { color: var(--text-faint); font-size: 11px; line-height: 1.5; }
