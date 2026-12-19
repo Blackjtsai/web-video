@@ -55,6 +55,14 @@ export const RESORT_LINKS: [string, string][] = [
   ["貓魔 雪道・纜車", "https://en.nekoma.co.jp/liftguide/"],
 ];
 
+/** 線上買票連結（貓魔為官網委託的 Asoview 售票頁；Grandeco 為官方 webket）。價格以官網為準。 */
+export const TICKET_LINKS: { label: string; note: string; href: string }[] = [
+  { label: "貓魔 雪友特惠 1 日券", note: "大人 ¥4,400・12/14–12/25 任選 1 天・僅網購", href: "https://www.asoview.com/channel/ticket/pTBE36Vrvg/ticket0000060487/" },
+  { label: "貓魔 WEB 1 日券", note: "大人 ¥5,900（現場 ¥6,500）", href: "https://www.asoview.com/channel-lp/160962-nekoma-mountain/#tickets" },
+  { label: "貓魔 雪票價格說明（官網）", note: "現場窗口與年齡別價格", href: "https://www.nekoma.co.jp/price/" },
+  { label: "Grandeco 線上買票（平日）", note: "官方 webket 售票", href: "https://webket.jp/pc/ticket/index?fc=00436&ac=5063" },
+];
+
 /** 結尾面板：左封面 END、右資源。 */
 export function SplitEnding({ baseUrl }: Props) {
   return (
@@ -103,6 +111,14 @@ export function SplitEnding({ baseUrl }: Props) {
                 <a key={l.href} className="se-map-link" href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.icon} {l.label} ↗
                 </a>
+              ))}
+            </div>
+          </div>
+          <div className="se-block">
+            <div className="se-block-label">🎫 線上買票（價格以官網為準）</div>
+            <div className="se-maps">
+              {TICKET_LINKS.map(t => (
+                <a key={t.href} className="se-map-link" href={t.href} target="_blank" rel="noopener noreferrer">🎫 {t.label}・{t.note}</a>
               ))}
             </div>
           </div>

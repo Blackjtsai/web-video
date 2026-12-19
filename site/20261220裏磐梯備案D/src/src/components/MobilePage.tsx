@@ -19,7 +19,7 @@ import * as D3 from "../chapters/05-day3/data";
 import * as D4 from "../chapters/06-day4/data";
 import * as D5 from "../chapters/07-day5/data";
 import * as MK from "../chapters/08-must-know/data";
-import { LIVE_LINKS, MAPS, PDF_FILE, RESORT_LINKS } from "./SplitEnding";
+import { LIVE_LINKS, MAPS, PDF_FILE, RESORT_LINKS, TICKET_LINKS } from "./SplitEnding";
 import { TrailChart } from "./TrailChart";
 import { RouteMap } from "./RouteMap";
 import { ROUTE_DAYS } from "../registry/routeDays";
@@ -325,6 +325,22 @@ export function MobilePage({ baseUrl }: Props) {
           <div className="mp-scroll-hint">▼ 滑動查看行程</div>
         </div>
       </div>
+
+      {/* ── 線上買票 ── */}
+      <section id="mp-s-ticket" className="mp-day">
+        <div className="mp-day-header"><span className="mp-day-tag">TICKET</span><span className="mp-day-date">線上買票・價格以官網為準</span></div>
+        <div className="mp-card" style={{ width: "100%", margin: 0 }}>
+          <div className="mp-card-title">🎫 貓魔北區（大人）</div>
+          <div style={{ fontSize: 13, lineHeight: 1.7 }}>
+            雪友特惠 1 日券 <b>¥4,400</b>（中高生 ¥3,200／小學 ¥2,100）：12/14–12/25 任選 1 天，限官網網購，現場不賣；比 WEB 1 日券 ¥5,900 省 ¥1,500、比現場 ¥6,500 省 ¥2,100。12/21–23 在可用期間內，12/25 前要買。另需 IC 卡押金 ¥500。
+          </div>
+          <div className="mp-tags-row" style={{ marginTop: 8 }}>
+            {TICKET_LINKS.map(t => (
+              <a key={t.href} className="mp-tag-chip mp-tag-chip--map" target="_blank" rel="noopener noreferrer" href={t.href}>🎫 {t.label}</a>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── 每日路線圖 ── */}
       <section id="mp-s-map" className="mp-day">
