@@ -1,0 +1,37 @@
+/* dv — 通用章節 prefix .dv- */
+.dv { position: absolute; inset: 0; display: grid; grid-template-columns: 58% 42%; background: var(--surface); font-family: var(--font-body); }
+.dv-photos { display: grid; gap: 6px; min-height: 0; min-width: 0; background: var(--shell); grid-template-rows: 100%; grid-template-columns: 100%; animation: dv-fade .4s ease both; }
+.dv-photos--2 { grid-template-rows: repeat(2, calc(50% - 3px)); }
+.dv-photos--3 { grid-template-rows: 62% calc(38% - 6px); grid-template-columns: repeat(2, calc(50% - 3px)); }
+.dv-photos--3 .dv-photo:first-child { grid-column: 1 / -1; }
+.dv-photo { position: relative; overflow: hidden; border: 0; padding: 0; background: none; cursor: zoom-in; min-height: 0; }
+.dv-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dv-photo-bg { object-fit: cover; filter: blur(30px) brightness(.45); transform: scale(1.15); }
+.dv-photo-img { object-fit: contain; }
+.dv-nophoto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--text-faint); font-size: 22px; }
+.dv-nophoto span { font-size: 72px; font-weight: 900; color: var(--accent); }
+.dv-side { display: flex; flex-direction: column; padding: 56px 56px 44px; min-height: 0; border-left: 1px solid var(--rule); }
+.dv-dtag { font-size: 18px; letter-spacing: .24em; color: var(--accent); font-weight: 700; }
+.dv-dtitle { font-family: var(--font-display-cn); font-size: 34px; font-weight: 900; color: var(--text); margin-top: 8px; line-height: 1.25; }
+.dv-map { display: flex; align-items: center; padding: 40px; }
+.dv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.dv-modal { position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+.dv-modal-box { width: min(92vw, 88vh); max-height: 96vh; overflow: auto; background: var(--surface-2); padding: 18px; border-radius: 14px; cursor: default; }
+.dv-map .rm-svg { max-height: 60vh; }
+.dv-route { padding: 12px 22px; background: var(--accent); color: var(--shell); font-size: 20px; font-weight: 800; text-decoration: none; border-radius: 100px; }
+.dv-route--map { font-size: 20px; font-weight: 800; background: var(--surface-3); color: var(--text); border: 1px solid var(--rule); cursor: pointer; font-family: inherit; }
+.dv-dates { margin-top: 18px; }
+.dv-now { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; animation: dv-in .45s ease-out both; }
+.dv-meta { display: flex; align-items: center; gap: 16px; }
+.dv-meta b { font-family: var(--font-display-en); font-size: 42px; color: var(--accent); }
+.dv-meta span { font-size: 18px; padding: 4px 16px; border: 1px solid var(--rule); color: var(--text-2); border-radius: 100px; }
+.dv-title { font-family: var(--font-display-cn); font-size: 56px; font-weight: 900; color: var(--text); line-height: 1.18; }
+.dv-note { font-size: 24px; color: var(--text-2); line-height: 1.6; }
+.dv-place { align-self: flex-start; font-size: 20px; color: var(--accent); text-underline-offset: 5px; }
+.dv-line { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--rule); }
+.dv-line li { display: flex; gap: 16px; font-size: 18px; line-height: 1.9; color: var(--text-faint); }
+.dv-line li span { min-width: 6em; font-variant-numeric: tabular-nums; }
+.dv-line li.done { color: var(--text-mute); }
+.dv-line li.on { color: var(--text); font-weight: 800; }
+@keyframes dv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dv-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }

@@ -1,0 +1,56 @@
+/* split.css — ?layout=split mode（viewport-sized canvas，50/50 分割）*/
+
+.split-layout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 2;
+}
+
+.split-left {
+  flex: 0 0 50%;          /* 固定 50% 而非 960px */
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--rule);
+  /* ski snow gradient placeholder（圖片載入失敗時顯示） */
+  background:
+    linear-gradient(
+      170deg,
+      #071523 0%,
+      #0a1c30 25%,
+      #0d2540 50%,
+      #112d50 75%,
+      #1a3a60 100%
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.split-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: split-img-fade 0.4s ease both;
+}
+@keyframes split-img-fade {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.split-right {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.split-credit {
+  position: absolute; right: 10px; bottom: 8px; z-index: 2;
+  font-size: 11px; color: rgba(255,255,255,0.78); background: rgba(0,0,0,0.45);
+  padding: 3px 8px; letter-spacing: 0.03em;
+}
+
+.split-img--bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(28px) brightness(0.45); animation: none; }
+.split-img--poster { position: relative; object-fit: contain; z-index: 1; }

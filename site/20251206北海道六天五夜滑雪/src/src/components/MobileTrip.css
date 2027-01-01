@@ -1,0 +1,25 @@
+/* mt — 手機版回憶錄版面 */
+.mt-hero { text-align: center; padding-bottom: 20px; background: var(--surface-2); }
+.mt-hero img { width: 100%; height: auto; display: block; margin-bottom: 16px; }
+.mt-hero-sub, .mt-hero-date { font-size: 13px; letter-spacing: .14em; color: var(--text-mute); }
+.mt-hero-title { font-family: var(--font-display-cn); font-size: clamp(30px, 8.5vw, 44px); font-weight: 900; color: var(--text); margin: 6px 0; }
+.mt-sec { padding: 28px 14px 0; scroll-margin-top: 0; }
+.mt-head span { background: var(--accent); color: var(--shell); font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 6px; margin-right: 10px; }
+.mt-head small { font-size: 12px; color: var(--text-mute); letter-spacing: .1em; }
+.mt-head h2 { font-size: 21px; color: var(--text); margin: 10px 0 14px; line-height: 1.35; }
+.mt-card { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.mt-meta { display: flex; align-items: center; gap: 10px; }
+.mt-meta b { font-family: var(--font-display-en); font-size: 20px; color: var(--accent); }
+.mt-meta span { font-size: 12px; color: var(--text-2); border: 1px solid var(--rule); border-radius: 100px; padding: 2px 10px; }
+.mt-card h3 { font-size: 20px; color: var(--text); margin: 8px 0 4px; }
+.mt-card p { font-size: 15px; color: var(--text-2); line-height: 1.6; margin: 0 0 4px; }
+.mt-photo { display: block; width: 100%; padding: 0; border: 0; background: none; margin-top: 10px; }
+.mt-photo img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.mt-place { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--accent); }
+.mt-route-btn { display: block; text-align: center; background: var(--accent); color: var(--shell); font-weight: 800; padding: 13px; border-radius: 100px; text-decoration: none; }
+.mt-route ol { margin: 12px 0 0; padding-left: 22px; color: var(--text-mute); font-size: 14px; line-height: 2.1; }
+.mt-route li a { color: var(--text-2); }
+.mt-end { text-align: center; color: var(--text-mute); padding: 28px 16px calc(120px + env(safe-area-inset-bottom)); }
+.mt-route .rm ol { display: none; }
+.mt-route .rm { margin-bottom: 14px; }
+.mt-dates { padding: 18px 14px 0; }
