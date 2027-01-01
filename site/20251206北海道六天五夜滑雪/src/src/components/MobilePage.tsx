@@ -196,7 +196,7 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
       {isLineBrowser && (
         <div className="mp-line-banner">請點右上角<strong> ··· </strong>→<strong> 在瀏覽器中開啟 </strong>以獲得最佳體驗</div>
       )}
-      <div className="mt-hero">
+      <div id="mp-s-coldopen" className="mt-hero">
         <img src={img("cover")} alt="2025 北海道滑雪自駕" />
         <div className="mt-hero-sub">Eason &amp; Nick 的雪地自駕</div>
         <div className="mt-hero-title">北海道六天五夜</div>
@@ -206,7 +206,7 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
       <div className="mt-dates"><DateNav /></div>
 
       <div className="mt-sec">
-        <div className="mt-card">
+        <div id="mp-c-coldopen-2" className="mt-card">
           <button className="mt-photo" onClick={() => setZoom(`${baseUrl}images/map.jpg`)} aria-label="放大路線圖">
             <img src={img("map")} alt="六天五夜路線圖" />
           </button>
@@ -217,15 +217,16 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
 
       {CHAPTERS.map(c => {
         const { meta, steps } = c.data;
+        const isOpen = c.id === "coldopen";
         return (
-          <section key={c.id} id={`mp-s-${c.id}`} className="mt-sec">
-            <div className="mt-head">
+          <section key={c.id} id={isOpen ? undefined : `mp-s-${c.id}`} className="mt-sec">
+            {!isOpen && <div className="mt-head">
               <span>{c.title}</span>
               <small>{meta.dtag}</small>
               <h2>{meta.dtitle}</h2>
-            </div>
+            </div>}
             {meta.route.length > 1 && <div className="mt-card"><RouteMap only={c.id} /></div>}
-            {steps.map((st, i) => (
+            {steps.map((st, i) => isOpen && i < 2 ? null : (
               <article key={i} id={`mp-c-${c.id}-${i + 1}`} className="mt-card">
                 <div className="mt-meta">{st.time && <b>{st.time}</b>}<span>{st.tag}</span></div>
                 <h3>{st.title}</h3>
