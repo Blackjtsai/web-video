@@ -12,7 +12,7 @@ import "./SplitEnding.css";
 import { RouteMap } from "./RouteMap";
 import { DateNav } from "./DateNav";
 import { CHAPTERS } from "../registry/chapters";
-import { placeUrl } from "../registry/trip";
+import { PDF_FILE, placeUrl } from "../registry/trip";
 
 const DAYS = CHAPTERS.filter(c => c.id.startsWith("day"));
 
@@ -31,6 +31,10 @@ export function SplitEnding({ baseUrl }: { baseUrl: string }) {
       </div>
       <div className="se-right">
         <div className="se-right-content">
+          <div className="se-block">
+            <div className="se-block-label">行程手冊</div>
+            <a className="se-pdf-btn" href={`${baseUrl}${PDF_FILE}`} download={PDF_FILE}>⬇️ 下載行程回憶錄 PDF</a>
+          </div>
           <div className="se-block">
             <div className="se-block-label">全程路線圖</div>
             <div className="se-map-fig">

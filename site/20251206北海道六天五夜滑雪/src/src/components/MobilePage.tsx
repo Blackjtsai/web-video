@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import "./MobilePage.css";
 import "./MobileTrip.css";
 import { CHAPTERS } from "../registry/chapters";
-import { placeUrl } from "../registry/trip";
+import { PDF_FILE, placeUrl } from "../registry/trip";
 import { Lightbox } from "./Lightbox";
 import { RouteMap } from "./RouteMap";
 import { DateNav } from "./DateNav";
@@ -249,6 +249,7 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
         );
       })}
 
+      <div className="mt-pdf"><a className="mt-route-btn" href={`${baseUrl}${PDF_FILE}`} download={PDF_FILE}>⬇️ 下載行程回憶錄 PDF</a></div>
       <div className="mt-end">北海道，下次再來。</div>
       {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
       <MobileAudioFab baseUrl={baseUrl} onLock={v => { scrollLockedRef.current = v; }} />

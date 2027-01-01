@@ -17,6 +17,9 @@ export interface Step {
 export interface ChapterMeta { dtag: string; dtitle: string; route: MapRef[]; hotel: MapRef | null }
 export interface ChapterData { meta: ChapterMeta; steps: Step[] }
 
+/** 下載用 PDF 檔名（由 scripts/make-pdf.py 產出）。 */
+export const PDF_FILE = "2025北海道滑雪回憶錄.pdf";
+
 /** 單一地點的 Google Maps 搜尋網址。 */
 export const placeUrl = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;

@@ -35,3 +35,6 @@ graph LR
 
 ## 日期導航
 `components/DateNav.tsx`（prefix `.dn`）：點日期直接開當日 Google Maps 路線。Day 6 路線不含租車行（位置未確認）。
+
+## PDF 下載
+`python3 scripts/make-pdf.py` 由各章 data.ts 產出 `public/2025北海道滑雪回憶錄.pdf`（改行程後要重跑）；下載按鈕在手機版頁尾與結尾頁。
