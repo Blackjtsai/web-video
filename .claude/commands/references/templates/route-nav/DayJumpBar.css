@@ -1,0 +1,6 @@
+/* mt-jump — 頂端固定日期列 */
+.mt-jump { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 5px; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; margin-top: 12px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.mt-jump button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; line-height: 1.2; font: inherit; color: var(--text); background: var(--surface-3); border: 1px solid var(--rule); border-radius: 8px; }
+.mt-jump b { font-size: 13px; font-variant-numeric: tabular-nums; }
+.mt-jump span { font-size: 10px; font-weight: 600; color: var(--text-mute); }
+[id^="mp-s-"], [id^="mp-c-"] { scroll-margin-top: 66px; }

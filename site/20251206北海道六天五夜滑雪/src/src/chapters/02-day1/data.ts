@@ -49,7 +49,7 @@ export const steps: Step[] = [
     "time": "約 15:30",
     "tag": "自駕",
     "title": "開往小樽",
-    "note": "走札樽自動車道，冬季約 1 小時 15 分至 1 小時 45 分",
+    "note": "走高速公路往小樽，雪地開車一個多小時",
     "photos": [],
     "narration": "接著走札樽自動車道往小樽，雪地開車，大約一個多小時。",
     "place": null

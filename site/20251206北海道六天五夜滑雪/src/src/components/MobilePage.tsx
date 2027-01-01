@@ -14,8 +14,8 @@ import "./MobileTrip.css";
 import { CHAPTERS } from "../registry/chapters";
 import { PDF_FILE, placeUrl } from "../registry/trip";
 import { Lightbox } from "./Lightbox";
+import { PHOTO_SIZES } from "../registry/photoSizes";
 import { RouteMap } from "./RouteMap";
-import { DateNav } from "./DateNav";
 
 /** 口播段落（唯一真相源＝各章步數）；每章第一步指向章節錨點。 */
 const SEGMENTS = CHAPTERS.flatMap(c =>
@@ -190,6 +190,7 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
   const [zoom, setZoom] = useState<string | null>(null);
   const isLineBrowser = navigator.userAgent.indexOf("Line/") > -1;
   const img = (n: string) => `${baseUrl}images-mobile/${n}.jpg`;
+  const size = (n: string) => ({ width: PHOTO_SIZES[n]![0], height: PHOTO_SIZES[n]![1] });
 
   return (
     <div className="mp-root">
@@ -197,23 +198,28 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
         <div className="mp-line-banner">請點右上角<strong> ··· </strong>→<strong> 在瀏覽器中開啟 </strong>以獲得最佳體驗</div>
       )}
       <div id="mp-s-coldopen" className="mt-hero">
-        <img src={img("cover")} alt="2025 北海道滑雪自駕" />
+        <img {...size("cover")} src={img("cover")} alt="2025 北海道滑雪自駕" />
         <div className="mt-hero-sub">Eason &amp; Nick 的雪地自駕</div>
         <div className="mt-hero-title">北海道六天五夜</div>
         <div className="mt-hero-date">2025 / 12 / 06 — 12 / 11</div>
       </div>
 
-      <div className="mt-dates"><DateNav /></div>
-
       <div className="mt-sec">
         <div id="mp-c-coldopen-2" className="mt-card">
           <button className="mt-photo" onClick={() => setZoom(`${baseUrl}images/map.jpg`)} aria-label="放大路線圖">
-            <img src={img("map")} alt="六天五夜路線圖" />
+            <img {...size("map")} src={img("map")} alt="六天五夜路線圖" />
           </button>
           <p>點圖放大。AI 生成示意圖，位置與比例僅供參考。</p>
         </div>
-        <div className="mt-card"><RouteMap /></div>
       </div>
+
+      <nav className="mt-jump" aria-label="跳到某一天">
+        {CHAPTERS.filter(c => c.id.startsWith("day")).map(c => (
+          <button key={c.id} onClick={() => document.getElementById(`mp-s-${c.id}`)?.scrollIntoView({ behavior: "smooth" })}>
+            <b>{c.data.meta.dtag.match(/\d\d\.\d\d/)![0].replace(".", "/")}</b><span>{c.title}</span>
+          </button>
+        ))}
+      </nav>
 
       {CHAPTERS.map(c => {
         const { meta, steps } = c.data;
@@ -231,11 +237,15 @@ export function MobilePage({ baseUrl }: { baseUrl: string }) {
                 <div className="mt-meta">{st.time && <b>{st.time}</b>}<span>{st.tag}</span></div>
                 <h3>{st.title}</h3>
                 <p>{st.note}</p>
-                {st.photos.map(n => (
-                  <button key={n} className="mt-photo" onClick={() => setZoom(`${baseUrl}images/${n}.jpg`)} aria-label="放大照片">
-                    <img src={img(n)} alt={st.title} loading="lazy" />
-                  </button>
-                ))}
+                {st.photos.length > 0 && (
+                  <div className={`mt-photos mt-photos--${st.photos.length}`}>
+                    {st.photos.map(n => (
+                      <button key={n} className="mt-photo" onClick={() => setZoom(`${baseUrl}images/${n}.jpg`)} aria-label="放大照片">
+                        <img {...size(n)} src={img(n)} alt={st.title} loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {st.place && <a className="mt-place" href={placeUrl(st.place[1])} target="_blank" rel="noopener noreferrer">📍 {st.place[0]}</a>}
               </article>
             ))}

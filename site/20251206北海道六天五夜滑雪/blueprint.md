@@ -34,7 +34,7 @@ graph LR
 `components/RouteMap.tsx`（prefix `.rm`，沿用米澤備案C版型）：日期分頁＋道路折線 SVG＋Google Maps 按鈕；折線在 `registry/routeGeo.ts`（OSRM 抓一次後寫死）。改停靠點要同步補 `GEO_PLACES`／`GEO_LEGS`／`SHORT`。`images/map.jpg` 是 AI 海報（僅示意），`images/cover.jpg` 是封面。
 
 ## 日期導航
-`components/DateNav.tsx`（prefix `.dn`）：點日期直接開當日 Google Maps 路線。Day 6 路線不含租車行（位置未確認）。
+`components/DateNav.tsx`（prefix `.dn`）：點日期直接開當日 Google Maps 路線，只用在網頁版右欄與結尾頁；手機版改用頂端固定日期列（`.mt-jump`，點了跳到當日路線區塊）。Day 6 路線不含租車行（位置未確認）。
 
 ## PDF 下載
 `python3 scripts/make-pdf.py` 由各章 data.ts 產出 `public/2025北海道滑雪回憶錄.pdf`（改行程後要重跑）；下載按鈕在手機版頁尾與結尾頁。

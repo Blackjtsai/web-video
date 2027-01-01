@@ -40,7 +40,7 @@ export function makeChapter({ meta, steps }: ChapterData) {
         <div className="dv-side">
           <div className="dv-dtag">{meta.dtag}</div>
           <div className="dv-dtitle">{meta.dtitle}</div>
-          <div className="dv-dates"><DateNav current={meta.dtag} /></div>
+          {hasRoute && <div className="dv-dates"><DateNav current={meta.dtag} /></div>}
           {hasRoute && (
             <div className="dv-actions">
               <button className="dv-route dv-route--map" onClick={() => setMapOpen(true)}>🧭 路線圖</button>

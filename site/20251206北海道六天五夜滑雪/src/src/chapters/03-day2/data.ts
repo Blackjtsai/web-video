@@ -38,7 +38,7 @@ export const meta: ChapterMeta = {
 
 export const steps: Step[] = [
   {
-    "time": "08:17",
+    "time": "09:27",
     "tag": "自駕",
     "title": "從小樽上山",
     "note": "走道道 1 號小樽定山溪線",
@@ -68,8 +68,7 @@ export const steps: Step[] = [
     "title": "山上的風景",
     "note": "雲層下的雪道與遠山",
     "photos": [
-      "p5",
-      "p9"
+      "p5"
     ],
     "narration": "中午的雪道很開闊，雲層底下是一整片山景。",
     "place": [
@@ -84,7 +83,8 @@ export const steps: Step[] = [
     "note": "山頂的鳥居和全區地圖前",
     "photos": [
       "p7",
-      "p8"
+      "p8",
+      "p9"
     ],
     "narration": "下午在山頂的鳥居和雪道地圖前留下紀念。",
     "place": [

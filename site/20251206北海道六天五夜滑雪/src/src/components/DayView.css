@@ -35,3 +35,13 @@
 .dv-line li.on { color: var(--text); font-weight: 800; }
 @keyframes dv-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dv-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+/* 投影可讀性 */
+.dv .dn-label { font-size: 17px; color: var(--text-2); }
+.dv .dn-day { padding: 12px 2px; }
+.dv .dn-day b { font-size: 22px; }
+.dv .dn-day span { font-size: 15px; color: var(--text-2); }
+.dv .dn-day.on span { color: var(--shell); }
+.dv-side { padding: 48px 44px 36px; }
+.dv-line li { font-size: 21px; color: var(--text-mute); }
+.dv-line li.done { color: var(--text-2); }
+.dv-line li.on { color: var(--text); }

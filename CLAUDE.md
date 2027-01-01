@@ -174,6 +174,10 @@ ls ./doc/
 
 發現脈絡：2026-10-02 北海道行程更新，新版 8 張 PNG 與最新版 PDF 在 Day3–5、7、8 的路線、住宿、航班都不一致，使用者後來又替換了一次圖，第二版仍與 PDF 衝突。
 
+**結尾頁（SplitEnding）右欄一律從頂端排列（`justify-content: flex-start`），不可垂直置中。**
+置中＋`overflow-y: auto` 在內容超高時，上半部會被切掉且捲不到。驗收用 `elementFromPoint` 確認按鈕真的點得到，`is_visible()` 不算。
+發現脈絡：2027-01-02 北海道回憶錄的 PDF 下載按鈕發佈後看不到。
+
 ## 網址規則
 
 **所有 web-video-presentation 專案的手機版永遠是 query string，不是路徑：**

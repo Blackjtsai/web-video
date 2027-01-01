@@ -176,3 +176,6 @@
 .se-map-img { width: 100%; height: auto; display: block; margin-bottom: 12px; }
 .se-bg-img { object-fit: contain; }
 .se-right { overflow-y: auto; }
+/* 內容高於面板時從頂端排起，避免上半部被切掉而捲不到 */
+.se-right { justify-content: flex-start; align-items: stretch; }
+.se-right-content { margin: 0; flex-shrink: 0; }

@@ -61,10 +61,7 @@ export const steps: Step[] = [
     "note": "機場周邊加滿油、歸還租賃車",
     "photos": [],
     "narration": "到機場附近加滿油，把車還回去。",
-    "place": [
-      "機場周邊租車行（位置未確認）",
-      "New Chitose Airport Car Rental"
-    ]
+    "place": null
   },
   {
     "time": "10:57",

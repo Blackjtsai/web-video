@@ -114,7 +114,7 @@ export function RouteMap({ only, initial }: { only?: string; initial?: string })
       <RouteSvg day={day} />
       <div className="rm-stops">{day.stops.map((s, i) => <span key={s.key + i}>{i + 1}. {s.name}</span>)}</div>
       <a className="rm-go" href={routeUrl(day.stops.map(s => [s.name, s.q] as MapRef))} target="_blank" rel="noopener noreferrer">🗺️ 在 Google Maps 開啟路線 ↗</a>
-      <div className="rm-note">示意圖：道路形狀取自 OpenStreetMap，實際路況與時間請以 Google Maps 為準。© OpenStreetMap contributors</div>
+      <div className="rm-note">示意圖 · © OpenStreetMap contributors</div>
     </div>
   );
 }

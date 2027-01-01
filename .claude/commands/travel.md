@@ -193,6 +193,9 @@ const SPLIT_IMAGES: Record<string, string> = {
 > coldopen / must-know 不設圖片 → 顯示完整章節畫面  
 > ⚠️ 路徑必須加 `import.meta.env.BASE_URL`，與手機版圖片路徑規則一致
 
+> ⚠️ `.se-right` 不可用 `align-items/justify-content: center` 垂直置中：內容超高時上半部（常是 PDF 按鈕）被切掉且捲不到。
+> 改從頂端排列，並用 `elementFromPoint` 驗證按鈕點得到（`is_visible()` 抓不到被切掉的元素）。
+
 ### 2.6 網頁版衝突修正（split.css）
 章節若有自帶背景圖，在右側 960px 面板會重複，需隱藏：
 ```css
@@ -275,6 +278,8 @@ export function SplitEnding({ baseUrl }: Props) {
 ## Phase 3 — 手機版
 
 詳細組件規範見 [`.claude/commands/references/MOBILE-CRAFT.md`](references/MOBILE-CRAFT.md)。
+
+**固定模式（必做）**：頂端固定日期列、每日路線區塊（含 Google Maps 按鈕）、PDF 下載，規格與可複製範本見 [`references/ROUTE-NAV.md`](references/ROUTE-NAV.md)。
 
 ### App.tsx 整合
 ```tsx
@@ -977,6 +982,7 @@ page.goto("https://blackjtsai.github.io/web-video/{slug}/?layout=mobile", wait_u
 - [ ] 最後一步 `↓` 彈出 SplitEnding？PDF 按鈕 / 地圖連結正常？
 
 ### 手機版驗收
+- [ ] [`ROUTE-NAV.md`](references/ROUTE-NAV.md) 的驗收清單全過（日期列、路線區塊、PDF）
 - [ ] 封面圖等比例顯示，無裁切、無漸層 overlay？
 - [ ] 播放時無法手動捲動（touchmove 被攔截）？
 - [ ] 暫停後可立刻自由捲動？
